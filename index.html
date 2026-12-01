@@ -22,6 +22,7 @@ canvas{width:100%;height:auto;display:block}
 button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600}
 input[type=range]{flex:1;max-width:160px}
 label{font-size:13px;color:var(--mut)}
+.note{width:100%;max-width:420px;margin-top:12px;background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--fg);border-left:4px solid var(--acc)} .note:empty{display:none}
 </style>
 </head>
 <body>
@@ -30,16 +31,20 @@ label{font-size:13px;color:var(--mut)}
 <canvas id="c" width="360" height="460"></canvas>
 <div id="phase"></div>
 <div id="desc"></div>
-<div class="steps"><div>1 Ansaugen</div><div>2 Verdichten</div><div>3 Verbrennen</div><div>4 Ausstoßen</div></div>
+<div class="steps"><div>1 Ansaugen</div><div>2 Verdichten</div><div>3 Arbeiten</div><div>4 Ausstoßen</div></div>
 <div class="ctl"><button id="pp">Pause</button><label>Tempo <input id="sp" type="range" min="0.2" max="3" step="0.1" value="1"></label></div>
 </div>
+
+<!-- HIER DEINEN TEXT EINTRAGEN: zwischen > und </div> in der nächsten Zeile -->
+<div class="note"></div>
+
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const CX=180,CY=400,R=40,L=110,HEAD=205,X0=130,X1=230;
 let th=0,run=true,spd=1,last=0;
-const names=['Ansaugen','Verdichten','Verbrennen','Ausstoßen'];
+const names=['Ansaugen','Verdichten','Arbeiten','Ausstoßen'];
 const descs=['Kolben fährt nach unten, das Einlassventil ist offen: reine Luft strömt ein (keine Kraftstoffbeimischung).',
-'Beide Ventile geschlossen. Der Kolben verdichtet die Luft stark – sie erhitzt sich auf über 600 °C.',
+'Beide Ventile geschlossen. Der Kolben verdichtet die Luft stark (ca. 16–22:1) – sie erhitzt sich auf über 600 °C.',
 'Kurz vor OT spritzt die Düse Diesel ein, der entzündet sich von selbst. Das Gas expandiert und drückt den Kolben nach unten.',
 'Das Auslassventil öffnet, der Kolben schiebt die Abgase nach oben aus dem Zylinder.'];
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
